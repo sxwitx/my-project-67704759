@@ -1,0 +1,119 @@
+{
+  "name": "Sheet_Send Messages",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg",
+          "mode": "list",
+          "cachedResultName": "ข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1048640864,
+          "mode": "list",
+          "cachedResultName": "การตอบแบบฟอร์ม 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg/edit#gid=1048640864"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "56e7a380-57ee-476f-bca8-23a3ae5449f6",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "AweIEJzMAUw0zeXm",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\nreturn [{\n  json: {\n    to: \"AomzHellowy@gmail.com\",\n    subject: \"แจ้งเตือน: มีการเบิกอุปกรณ์ใหม่\",\n    body: `\nรายการเบิกอุปกรณ์ใหม่\nชื่อผู้เบิก: ${item['ชื่อ-นามสกุล']}\nแผนก: ${item['แผนก']}\nอุปกรณ์: ${item['รายชื่ออุปกรณ์']}\nจำนวน: ${item['จำนวนที่เบิก']}\nวันที่: ${item['ประทับเวลา']}\n    `\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "da64d2ee-8920-46b9-b666-3a6eb2efbf83",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4e295587-e073-4c1c-a095-4d348422b777",
+      "name": "Send a message",
+      "webhookId": "f7c9890b-316d-4367-8228-d854047e2f31",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "itb9YUFHs71Zjgdf",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "36fe0651-5515-4711-a1f2-818a2d6d90be",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "86d8d42f73b94ef1a481557ba6841e55e0eb2e2bec24cac062180bb2e45925d7"
+  },
+  "id": "cgaWmyePafQTWmZi",
+  "tags": []
+}

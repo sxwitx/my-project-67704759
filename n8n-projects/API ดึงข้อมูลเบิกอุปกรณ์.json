@@ -1,0 +1,157 @@
+{
+  "name": "API ดึงข้อมูลเบิกอุปกรณ์",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "equipment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4444476f-79c0-408a-9bba-614cf2d99c25",
+      "name": "Webhook",
+      "webhookId": "c539648e-9cc3-4639-af1d-e2cfc2948a68"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg",
+          "mode": "list",
+          "cachedResultName": "ข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1048640864,
+          "mode": "list",
+          "cachedResultName": "การตอบแบบฟอร์ม 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vsLUMaiTZqX3Avo5w2vF7Xks5B625QE0bqgUrg95iIg/edit#gid=1048640864"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7315f3f7-072d-4d9f-ac96-b11dda43dbe4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aUU4iCwQu9kSzKS2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "15da3153-5525-4f5d-a819-a8c1114e6fbd",
+              "name": "=name",
+              "value": "={{ $json['ชื่อ-นามสกุล'] }}",
+              "type": "string"
+            },
+            {
+              "id": "20cde3c3-5a5a-4395-a835-0a4bfdd16a1b",
+              "name": "equipment",
+              "value": "={{ $json['รายชื่ออุปกรณ์'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c5416362-3a31-4350-89ee-0c267db8478b",
+              "name": "amount",
+              "value": "={{ $json['จำนวนที่เบิก'] }}",
+              "type": "string"
+            },
+            {
+              "id": "2a1fbc7c-2451-4840-b27b-9da8558502af",
+              "name": "date",
+              "value": "={{ $json['ประทับเวลา'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9dbb4c55-4c10-4840-8e01-6458a66946d8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c8ec0fea-0cd1-4ffb-b885-d327ed89f5dd",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ac88fe2b-d3b4-4537-a13c-152ed1213f4d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "86d8d42f73b94ef1a481557ba6841e55e0eb2e2bec24cac062180bb2e45925d7"
+  },
+  "id": "fZy4tFcmbvTHh5DE",
+  "tags": []
+}
